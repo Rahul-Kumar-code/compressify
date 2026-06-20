@@ -1,0 +1,234 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ──────────────────────────────────────────────────────────────────────────
+   Base reset
+   ────────────────────────────────────────────────────────────────────────── */
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-space font-sans text-white antialiased;
+    background-color: #080d1a;
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   Ambient background blobs
+   ────────────────────────────────────────────────────────────────────────── */
+@layer components {
+  .blob {
+    @apply absolute rounded-full opacity-20 blur-3xl;
+    animation: float 8s ease-in-out infinite;
+  }
+
+  .blob-violet {
+    @apply bg-violet-600;
+    width: 480px;
+    height: 480px;
+    top: -120px;
+    left: -80px;
+    animation-delay: 0s;
+  }
+
+  .blob-cyan {
+    @apply bg-cyan-500;
+    width: 380px;
+    height: 380px;
+    top: 20%;
+    right: -60px;
+    animation-delay: 2.5s;
+  }
+
+  .blob-indigo {
+    background: #4338ca;
+    width: 320px;
+    height: 320px;
+    bottom: 10%;
+    left: 30%;
+    animation-delay: 5s;
+    opacity: 0.12;
+  }
+
+  /* ── Glass card ────────────────────────────────────────────────────────── */
+  .glass {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    @apply rounded-2xl shadow-glass;
+  }
+
+  .glass-strong {
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    @apply rounded-2xl shadow-glass;
+  }
+
+  /* ── Gradient text ─────────────────────────────────────────────────────── */
+  .gradient-text {
+    background: linear-gradient(135deg, #a78bfa 0%, #06b6d4 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gradient-text-warm {
+    background: linear-gradient(135deg, #f472b6 0%, #a78bfa 50%, #06b6d4 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ── Gradient buttons ──────────────────────────────────────────────────── */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm
+           text-white transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+    background: linear-gradient(135deg, #7c3aed 0%, #06b6d4 100%);
+    box-shadow: 0 4px 20px rgba(124, 58, 237, 0.4);
+  }
+
+  .btn-primary:not(:disabled):hover {
+    box-shadow: 0 6px 28px rgba(124, 58, 237, 0.6);
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-medium text-sm
+           text-slate-300 border border-white/10 transition-all duration-200 active:scale-95;
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .btn-secondary:hover {
+    @apply text-white border-white/20;
+    background: rgba(255, 255, 255, 0.09);
+  }
+
+  .btn-hero {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm
+           text-white transition-all duration-200 active:scale-95;
+    background: linear-gradient(135deg, #f472b6 0%, #a78bfa 100%);
+    box-shadow: 0 4px 20px rgba(244, 114, 182, 0.35);
+  }
+
+  .btn-hero:hover {
+    box-shadow: 0 6px 28px rgba(244, 114, 182, 0.55);
+    transform: translateY(-1px);
+  }
+
+  /* ── Range slider ──────────────────────────────────────────────────────── */
+  .slider {
+    @apply w-full h-2 rounded-full appearance-none cursor-pointer outline-none;
+    background: linear-gradient(
+      to right,
+      #7c3aed var(--slider-pct, 80%),
+      rgba(255,255,255,0.1) var(--slider-pct, 80%)
+    );
+  }
+
+  .slider::-webkit-slider-thumb {
+    @apply appearance-none w-5 h-5 rounded-full cursor-pointer border-2 border-white;
+    background: linear-gradient(135deg, #7c3aed, #06b6d4);
+    box-shadow: 0 0 10px rgba(124, 58, 237, 0.6);
+    transition: box-shadow 0.15s ease;
+  }
+
+  .slider::-webkit-slider-thumb:hover {
+    box-shadow: 0 0 18px rgba(124, 58, 237, 0.9);
+  }
+
+  .slider::-moz-range-thumb {
+    @apply w-5 h-5 rounded-full cursor-pointer border-2 border-white;
+    background: linear-gradient(135deg, #7c3aed, #06b6d4);
+    box-shadow: 0 0 10px rgba(124, 58, 237, 0.6);
+  }
+
+  /* ── Progress bar ──────────────────────────────────────────────────────── */
+  .progress-bar {
+    @apply h-1.5 rounded-full overflow-hidden;
+    background: rgba(255,255,255,0.08);
+  }
+
+  .progress-fill {
+    @apply h-full rounded-full transition-all duration-300;
+    background: linear-gradient(90deg, #7c3aed, #06b6d4);
+    background-size: 200% auto;
+    animation: shimmer 2s linear infinite;
+  }
+
+  /* ── Stat card ─────────────────────────────────────────────────────────── */
+  .stat-card {
+    @apply glass flex flex-col items-center justify-center gap-1 p-4 text-center;
+  }
+
+  /* ── Mode tab ──────────────────────────────────────────────────────────── */
+  .mode-tab {
+    @apply flex-1 py-2.5 px-4 rounded-lg text-sm font-medium transition-all duration-200 cursor-pointer;
+  }
+
+  .mode-tab-active {
+    @apply text-white;
+    background: linear-gradient(135deg, #7c3aed 0%, #06b6d4 100%);
+    box-shadow: 0 2px 12px rgba(124, 58, 237, 0.4);
+  }
+
+  .mode-tab-inactive {
+    @apply text-slate-400 hover:text-slate-200;
+    background: transparent;
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   Utility overrides
+   ────────────────────────────────────────────────────────────────────────── */
+@layer utilities {
+  .bg-space {
+    background-color: #080d1a;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.4s ease-out both;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.4s ease-out both;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   Custom keyframes (mirrors tailwind.config.js for CSS-only use)
+   ────────────────────────────────────────────────────────────────────────── */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-14px); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+@keyframes fadeIn {
+  0%   { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes slideUp {
+  0%   { opacity: 0; transform: translateY(18px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
